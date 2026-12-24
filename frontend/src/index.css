@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "JetBrains Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --color-nexa-violet: #7c3aed;
+  --color-nexa-violet-hover: #6d28d9;
+  --color-nexa-violet-glow: #8b5cf6;
+  --color-nexa-blue: #3b82f6;
+  --color-charcoal-950: #0c0d12;
+  --color-charcoal-900: #13151c;
+  --color-charcoal-850: #191c25;
+  --color-charcoal-800: #212531;
+  --color-offwhite-50: #f8f8fb;
+  --color-offwhite-100: #f1f2f7;
+}
+
+:root {
+  --nexa-surface-primary: #f8f8fb;
+  --nexa-surface-elevated: #ffffff;
+  --nexa-surface-subtle: #f1f2f7;
+  --nexa-border-subtle: rgba(15, 23, 42, 0.08);
+  --nexa-border-strong: rgba(15, 23, 42, 0.16);
+  --nexa-text-primary: #111827;
+  --nexa-text-secondary: #4b5563;
+  --nexa-text-muted: #6b7280;
+  --nexa-focus-ring: rgba(124, 58, 237, 0.45);
+}
+
+html.dark {
+  --nexa-surface-primary: #0c0d12;
+  --nexa-surface-elevated: #14161e;
+  --nexa-surface-subtle: #191c25;
+  --nexa-border-subtle: rgba(255, 255, 255, 0.08);
+  --nexa-border-strong: rgba(255, 255, 255, 0.16);
+  --nexa-text-primary: #f3f4f6;
+  --nexa-text-secondary: #d1d5db;
+  --nexa-text-muted: #9ca3af;
+  --nexa-focus-ring: rgba(139, 92, 246, 0.55);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--nexa-surface-primary);
+    color: var(--nexa-text-primary);
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  :where(button, a, input, textarea, select, [tabindex]):focus-visible {
+    outline: 2px solid var(--nexa-focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes nexaFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-nexa-fade-up {
+  animation: nexaFadeUp 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-nexa-fade-up {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 125, 145, 0.3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(124, 58, 237, 0.55);
+}
